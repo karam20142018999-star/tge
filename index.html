@@ -372,6 +372,7 @@ const GAME = {
     const steer=()=>{q=0;cars.forEach((e,i)=>{const t=scrollY/120-(2-i)*.8;e.style.transform=`translateX(${Math.sin(t)*7}px) rotate(${180-Math.cos(t)*9}deg)`;});};
     addEventListener('scroll',()=>{q||(q=requestAnimationFrame(steer));},{passive:true});steer();
   }else for(const e of id('pack').children)e.style.transform='rotate(180deg)';
+ /* visit and press counters: once per device, nothing about the visitor, never blocks the download */ const tick=k=>{try{let s=null;try{s=localStorage.getItem('tge_me')||localStorage.getItem('tge_'+k);}catch{} if(s)return;fetch('https://tge-race-default-rtdb.europe-west1.firebasedatabase.app/site/'+k+'.json',{method:'PUT',keepalive:true,body:'{".sv":{"increment":1}}'}).then(r=>{if(r.ok)try{localStorage.setItem('tge_'+k,'1');}catch{}}).catch(()=>{});}catch{}};tick('visit');all('[data-dl]',e=>e.addEventListener('click',()=>tick('press')));
 }
 </script>
 </body>
