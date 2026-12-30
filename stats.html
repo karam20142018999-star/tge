@@ -115,14 +115,14 @@ button:focus-visible{outline:4px solid #fff}
   <section class="sign y"><div><h2>كبسوا تنزيل</h2><span class="odo" id="press"></span></div></section>
   <p class="out" id="out" role="status">عم جيب الأرقام…</p>
   <button id="again" type="button">حدّث الأرقام</button>
-  <p class="small">كل جهاز بينعد مرة وحدة، ومن بعد ما ركّبنا العدّاد بـ 30 كانون الأول. ويلي بيفتح هالصفحة ما بينعد جهازه بعدها.</p>
+  <p class="small">كل جهاز بينعد مرة وحدة، من 30 كانون الأول 2026 وطالع.</p><button type="button" onclick="location.href='./'">ارجع عالموقع</button>
 </main>
 <script>
 {
   /* hits made while testing, taken off the totals */
-  const TESTS={visit:0,press:0};
+  const TESTS={visit:1,press:1};
   const id=i=>document.getElementById(i);
-  try{localStorage.setItem('tge_me','1');}catch{}
+  if(location.hash==='#me')try{localStorage.setItem('tge_me','1');}catch{} /* only the owner's phone opens it with #me, and is then not counted */
   const show=(i,n)=>{const s=String(n).padStart(4,'0');id(i).innerHTML=[...s].map(d=>`<b aria-hidden="true">${d}</b>`).join('');id(i).setAttribute('role','img');id(i).setAttribute('aria-label',n);};
   const load=async()=>{
     id('out').textContent='عم جيب الأرقام…';
